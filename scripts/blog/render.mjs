@@ -39,7 +39,9 @@ const ALLOWED_ATTRIBUTES = {
   ...sanitizeHtml.defaults.allowedAttributes,
   a: ["href", "name", "target", "rel", "title"],
   img: ["src", "alt", "title", "loading", "width", "height"],
-  code: ["class"]
+  code: ["class"],
+  th: [{ name: "align", values: ["left", "center", "right"] }],
+  td: [{ name: "align", values: ["left", "center", "right"] }]
 };
 
 function getAuthorStructuredData() {

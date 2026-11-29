@@ -172,6 +172,20 @@ test("article validation accepts valid content and rejects invalid slugs", () =>
   );
 });
 
+test("markdown tables keep their structure and column alignment", () => {
+  const body = [
+    "| Показатель | Сумма |",
+    "| --- | ---: |",
+    "| Расход | 1 200 ₽ |"
+  ].join("\n");
+  const post = validatePost(createTestPostData([{ type: "text", body }]), "", "table.md");
+  const html = renderPost(post);
+
+  assert.match(html, /<table>\s*<thead>/);
+  assert.match(html, /<th align="right">Сумма<\/th>/);
+  assert.match(html, /<td align="right">1 200 ₽<\/td>/);
+});
+
 test("download blocks accept common formats and render downloadable cards", () => {
   const blocks = DOWNLOAD_FIXTURES.map((fileName) => ({
     type: "download",
