@@ -4,6 +4,7 @@ import { DIST, POSTS_PER_PAGE, ROOT, SITE_META_SUFFIX } from "./config.mjs";
 import { collectTagGroups, readPosts } from "./content.mjs";
 import { optimizeBlogImages } from "./images.mjs";
 import { getTagPath, renderBlogIndex, renderPost } from "./render.mjs";
+import { writeGuide } from "../seo-bond/render.mjs";
 import { writeSeoFiles } from "./seo.mjs";
 
 async function ensureCleanDist() {
@@ -129,6 +130,7 @@ export async function buildSite() {
 
   const posts = await readPosts();
   await writeBlog(posts);
+  await writeGuide();
   await writeSeoFiles(posts);
 
   console.log(
