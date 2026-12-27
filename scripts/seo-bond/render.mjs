@@ -1,8 +1,8 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { SITE_URL, DIST } from '../blog/config.mjs';
-import { catalog,copy,esc,features,num,options,version } from './catalog.mjs';
-import { sources,repo,steps,glossary,faq } from './guide.mjs';
+import { arrow,catalog,copy,esc,features,num,options,version } from './catalog.mjs';
+import { hints,sources,repo,steps,glossary,faq } from './guide.mjs';
 import { tasks,roles } from './tasks.mjs';
 import { globe } from './art.mjs';
 
@@ -17,11 +17,12 @@ const sections=[
  ['faq','Справка','Если что-то пошло не так']
 ];
 const pageNames=['Главное для владельца','Охват и качество данных','Технические задачи','Потерянные клики','Визиты и обращения','Скорость и доверие','Проверка релиза','План на 30 дней'];
-const intro='SEO-BOND — навык для AI-агента. Проверь сайт, разберись в отчётах Яндекса и Google и составь план исправлений. Инструкция, каталог функций и готовые промты.';
+const title=`SEO-аудит сайта с ИИ — скилл для Codex и ${tasks.length} промта | SEO-BOND`;
+const intro=`Скачай SEO-скилл для анализа сайта с помощью ИИ. Технический аудит, проверка индексации, Яндекс Метрика и Google Search Console. Инструкция и ${tasks.length} готовых промта.`;
 const url=SITE_URL+'/seo-bond/';
 const schema={
  '@context':'https://schema.org','@graph':[
- {'@type':'WebPage','@id':url+'#page',url,name:'SEO-BOND — руководство по SEO-аудиту с AI-агентом',description:intro,inLanguage:'ru',mainEntity:{'@id':url+'#tool'},breadcrumb:{'@id':url+'#breadcrumbs'},author:{'@id':url+'#author'},image:SITE_URL+'/assets/seo-bond/cover.png'},
+ {'@type':'WebPage','@id':url+'#page',url,name:title,description:intro,inLanguage:'ru',mainEntity:{'@id':url+'#tool'},breadcrumb:{'@id':url+'#breadcrumbs'},author:{'@id':url+'#author'},image:SITE_URL+'/assets/seo-bond/cover.png'},
  {'@type':'SoftwareSourceCode','@id':url+'#tool',name:'SEO-BOND',version,codeRepository:repo,programmingLanguage:'Python',runtimePlatform:'Python 3.10+',author:{'@id':url+'#author'}},
  {'@type':'Person','@id':url+'#author',name:'Евгений Бондарчук',url:SITE_URL+'/'},
  {'@type':'BreadcrumbList','@id':url+'#breadcrumbs',itemListElement:['Главная','SEO-BOND'].map((name,i)=>({'@type':'ListItem',position:i+1,name,item:i?url:SITE_URL+'/'}))}
@@ -42,7 +43,7 @@ $py = "$base\gsc-runtime\Scripts\python.exe"
 & $py scripts/seo.py gsc-login --project ../../../project.json
 & $py scripts/seo.py gsc-sites --project ../../../project.json`;
 const extra={
- api:'<p>В PowerShell из папки навыка, когда файл клиента уже на месте</p>'+code(google)+'<a href="https://console.cloud.google.com/">Открыть Google Cloud ↗</a>',
+ api:'<p>В PowerShell из папки навыка, когда файл клиента уже на месте</p>'+code(google)+'<a href="https://console.cloud.google.com/">Открыть Google Cloud '+arrow('ne')+'</a>',
  met:'<p>Фрагмент project.json. Замени номер счётчика. Переменную со значением задай локально.</p>'+code(JSON.stringify({metrica_counter_id:'12345678',access:{metrica_token_source:{kind:'env',variable:'YANDEX_METRIKA_TOKEN'}}},null,2)),
  crm:code('date,url,region,source,leads\n2026-10-12,https://example.com/kitchens/,all,google_organic,2'),
  logs:code('timestamp,engine,method,url,status,hits\n2026-10-12T10:00:00Z,google,unverified,https://example.com/,200,3')
@@ -50,41 +51,45 @@ const extra={
 function connections(){
  return Object.entries(sources).map(([key,[name,why,a,b,c,doc,link]],i)=>`<details id="src-${key}"><summary><small>${num(i+1)}</small>${name}<span>${why}</span></summary>
  <div class="detail"><ol><li>${a}</li><li>${b}</li><li>${c}</li></ol>${extra[key]||''}
- <div class="actions"><a href="${repo}/blob/main/${doc}">Инструкция SEO-BOND ↗</a>${link?`<a href="${link}">Источник ↗</a>`:''}<button data-connect="${key}">Отметить в помощнике ↑</button></div></div></details>`).join('');
+ <div class="actions"><a href="${repo}/blob/main/${doc}">Инструкция SEO-BOND ${arrow("ne")}</a>${link?`<a href="${link}">Источник ${arrow("ne")}</a>`:''}<button data-connect="${key}">Отметить в помощнике ${arrow("up")}</button></div></div></details>`).join('');
 }
 function library(){
  return roles.map((role,i)=>`<details class="role" id="role-${i}"><summary><small>${num(i+1)}</small>${role}<span>07</span></summary>
  ${tasks.slice(i*7,i*7+7).map(([title,needs,request,result,follow],j)=>`<details class="scenario" id="task-${i*7+j}" data-needs="${needs}">
  <summary>${title}</summary><div class="detail"><p class="result">${result}</p><p class="next">${follow}</p><div class="snippet"><p class="payload">Используй SEO-BOND для [адрес сайта]. <span class="request">${request}</span> До анализа проверь источники${needs?' ('+needs.split(' ').map(g=>g.split('/').map(k=>sources[k][0]).join(' или ')).join(', ')+')':''}. Если чего-то не хватает, перечисли пробелы. Ожидаю результат — ${result[0].toLowerCase()+result.slice(1)}. Укажи факты и ограничения. Без публикации и расходов.</p>${copy()}</div>
- <button class="sub" data-task="${i*7+j}">Настроить под свой сайт ↑</button></div></details>`).join('')}</details>`).join('');
+ <button class="sub" data-task="${i*7+j}">Настроить под свой сайт ${arrow("up")}</button></div></details>`).join('')}</details>`).join('');
 }
 export function html(){
  return `<!doctype html>
 <html lang="ru"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SEO-BOND — SEO-аудит сайта с AI-агентом, инструкция и промты</title>
+<title>${title}</title>
 <meta name="description" content="${intro}"><link rel="canonical" href="${url}">
 <meta property="og:url" content="${url}"><meta property="og:type" content="website">
-<meta property="og:title" content="SEO-BOND — навык для SEO-аудита"><meta property="og:description" content="${intro}">
+<meta property="og:title" content="${title}"><meta property="og:description" content="${intro}">
 <meta property="og:image" content="${SITE_URL}/assets/seo-bond/cover.png"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg"><link rel="preload" href="/assets/site/fonts/inter-tight-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site/base.css"><link rel="stylesheet" href="/assets/seo-bond/guide.css">
+<link rel="stylesheet" href="/assets/site/base.css"><link rel="stylesheet" href="/assets/site/service.css"><link rel="stylesheet" href="/assets/seo-bond/guide.css">
 <script type="application/ld+json">${JSON.stringify(schema)}</script>
 <script defer src="/assets/seo-bond/guide.js"></script></head>
 <body><a class="skip" href="#assistant">К помощнику</a>
-<div class="master-grid" id="top">
-<header class="mast"><nav aria-label="Хлебные крошки"><a href="/" aria-label="Главная · evgenbond.ru"><i aria-hidden="true">✳</i>evgenbond.ru</a><span>/</span><strong>SEO-BOND</strong></nav>
-<div><a href="/blog/">Блог</a><a href="${repo}" class="git"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 .7a11.6 11.6 0 0 0-3.66 22.6c.58.1.79-.25.79-.56v-2.16c-3.23.7-3.91-1.37-3.91-1.37-.52-1.34-1.29-1.69-1.29-1.69-1.05-.72.08-.71.08-.71 1.16.08 1.78 1.2 1.78 1.2 1.04 1.77 2.71 1.26 3.37.96.1-.75.41-1.26.74-1.55-2.58-.29-5.29-1.29-5.29-5.74 0-1.27.45-2.3 1.19-3.12-.12-.29-.52-1.48.11-3.08 0 0 .98-.31 3.19 1.19a11 11 0 0 1 5.81 0c2.21-1.5 3.19-1.19 3.19-1.19.64 1.6.24 2.79.12 3.08.74.82 1.18 1.85 1.18 3.12 0 4.46-2.72 5.44-5.3 5.73.42.36.79 1.07.79 2.15v3.18c0 .31.21.67.8.56A11.6 11.6 0 0 0 12 .7Z"/></svg>GitHub ↗</a></div></header>
+<div class="master-grid development" id="top">
+<header class="development-nav">
+            <a class="mono-text development-home" href="/" aria-label="evgenbond.ru, главная">evgenbond.ru</a>
+            <nav aria-label="Навигация по сайту">
+                <a class="development-blog" href="/blog/">Блог <span aria-hidden="true">↗</span></a>
+            </nav>
+        </header>
 <main><div class="hero"><div class="lead">
-<div class="tag"><b></b> Навык для AI-агента <em>v${version}</em></div>
-<h1>SEO-BOND<span>.</span></h1>
-<p>Разберись, почему сайт теряет трафик, что мешает индексации и какие страницы приводят клиентов из Яндекса и Google.</p>
-<div class="buttons"><a class="btn red" href="#assistant">Подобрать анализ <span>↓</span></a><a class="btn" href="#install">Установить <span>↘</span></a></div>
+<div class="tag"><b></b> SEO-BOND / Skill для AI-агента <em>v${version}</em></div>
+<h1>Скилл для <br>SEO-аудита <br>сайта<span>.</span></h1>
+<p>Проверь сайт с помощью искусственного интеллекта. Найди технические ошибки, выясни, куда исчезает поисковый трафик и какие страницы приводят клиентов из Яндекса и Google.</p>
+<div class="buttons"><a class="btn red" href="#assistant">Подобрать анализ ${arrow()}</a><a class="btn" href="#install">Установить ${arrow("se")}</a><a href="${repo}" class="git">GitHub ${arrow("ne")}</a></div>
 </div><div class="art">${globe()}<div class="legend"><a href="#catalog">${features.length} функций</a><a href="#prompts">${tasks.length} промта</a></div></div></div>
-<nav class="rail" aria-label="Разделы руководства"><label class="compact" for="jump">Разделы <select id="jump"><option value="">Выбери раздел</option>${sections.map(([id,text],i)=>`<option value="${id}">${num(i+1)} / ${text}</option>`).join('')}</select></label>${sections.map(([id,text],i)=>`<a href="#${id}"><small>${num(i+1)}</small>${text}</a>`).join('')}<a href="#top" aria-label="К началу">↑</a></nav>
+<nav class="rail" aria-label="Разделы руководства"><label class="compact" for="jump">Разделы <select id="jump"><option value="">Выбери раздел</option>${sections.map(([id,text],i)=>`<option value="${id}">${num(i+1)} / ${text}</option>`).join('')}</select></label>${sections.map(([id,text],i)=>`<a href="#${id}"><small>${num(i+1)}</small>${text}</a>`).join('')}</nav>
 <noscript><p>Для сборки и копирования промтов включи JavaScript. Каталог, библиотека и инструкции доступны и без него.</p></noscript>
 ${start(0)}
-<p class="intro">Я собрал SEO-BOND, чтобы поручать агенту проверки сайта и получать список конкретных правок. Выбери задачу и отметь, что уже подключено. Помощник соберёт запрос и покажет, каких данных не хватает.</p>
+<p class="intro">SEO-BOND — мой SEO Skill для Codex. Я собрал его, чтобы поручать агенту проверки сайта и получать список конкретных правок. Выбери задачу и отметь, что уже подключено. Помощник соберёт запрос и покажет, каких данных не хватает.</p>
 <div class="desk">
 <div class="controls">
 <label>Задача<select id="task">${roles.map((r,i)=>`<optgroup label="${r}">${tasks.slice(i*7,i*7+7).map(([t],j)=>`<option value="${i*7+j}">${t}</option>`).join('')}</optgroup>`).join('')}</select></label>
@@ -92,8 +97,8 @@ ${start(0)}
 <div class="inputs"><label>Сайт<input id="domain" placeholder="example.com" inputmode="url" autocomplete="off" maxlength="180"></label>
 <label>Регион<input id="region" placeholder="Россия" maxlength="60" autocomplete="off"></label>
 <label>Период<select id="days">${[7,14,28,30].map(n=>`<option ${n===28?'selected':''} value="${n}">${n} дн.</option>`).join('')}</select></label></div>
-<fieldset><legend>Что у тебя есть?</legend><div class="checks">${Object.entries(sources).map(([key,[name]])=>`<label><input type="checkbox" value="${key}">${name}</label>`).join('')}<label><input type="checkbox" value="none" checked>Пока ничего</label></div></fieldset>
-<p class="muted">Выбери доступные аккаунты и файлы. Здесь не нужны пароли или токены. Поля обрабатываются в браузере.</p><a class="to-prompt" href="#prompt">К готовому промту ↓</a>
+<fieldset><legend>Что у тебя есть?</legend><div class="checks">${Object.entries(sources).map(([key,[name]])=>`<div class="choice"><label><input type="checkbox" value="${key}" aria-describedby="hint-${key}">${name}</label><button type="button" class="help" aria-controls="hint-${key}" aria-expanded="false" aria-label="Подробнее. ${name}">?</button><div class="tip" id="hint-${key}" hidden>${hints[key]}</div></div>`).join('')}<label><input type="checkbox" value="none" checked>Пока ничего</label></div></fieldset>
+<p class="muted">Выбери доступные аккаунты и файлы. Здесь не нужны пароли или токены. Поля обрабатываются в браузере.</p><a class="to-prompt" href="#prompt">К готовому промту ${arrow("down")}</a>
 </div>
 <div class="terminal" id="prompt"><div class="bar"><span class="tag">Готовый промт</span><span id="state" role="status"></span></div>
 <div id="required"></div><p class="payload" id="answer"></p>${copy()}
@@ -125,15 +130,15 @@ ${start(5)}<div class="columns report"><div>
 <p>У вымышленной мебельной мастерской было 400 кликов из Google за четыре недели. В следующие четыре осталось 300. Открываем отчёт и идём от общей цифры к конкретному URL.</p>
 <div class="bars"><span>До <strong>400</strong></span><i></i><span>После <strong>300</strong></span><i></i></div>
 <p>90 из 100 потерянных кликов пришлись на страницу кухонь. В HTML нашёлся <code>noindex</code>. Когда он там появился? Пока не знаем. Вот тут обычно и хочется придумать уверенное объяснение. Лучше открыть историю релизов.</p>
-<div class="jumps"><button data-page="3">04 / Разбор потерь ↗</button><button data-page="5">06 / Скорость и доверие ↗</button><button data-page="6">07 / Приёмка ↗</button></div>
-<a class="btn red" href="/assets/seo-bond/seo-bond-example.pdf" download>Скачать PDF · 8 страниц ↓</a>
+<div class="jumps"><button data-page="3">04 / Разбор потерь ${arrow("ne")}</button><button data-page="5">06 / Скорость и доверие ${arrow("ne")}</button><button data-page="6">07 / Приёмка ${arrow("ne")}</button></div>
+<a class="btn red" href="/assets/seo-bond/seo-bond-example.pdf" download>Скачать PDF · 8 страниц ${arrow("down")}</a>
 <p class="muted">Учебные данные. PDF оформлен в отдельном шаблоне лаборатории. В зависимости от запуска публичный навык сохраняет Markdown, JSON и CSV.</p>
 </div>
-<figure><div class="flip"><button id="prev" aria-label="Предыдущая страница">←</button><span id="caption" aria-live="polite">01 / Главное для владельца</span><button id="next" aria-label="Следующая страница">→</button></div>
+<figure><div class="flip"><button id="prev" aria-label="Предыдущая страница">${arrow("left")}</button><span id="caption" aria-live="polite">01 / Главное для владельца</span><button id="next" aria-label="Следующая страница">${arrow("right")}</button></div>
 <a id="sheet" href="/assets/seo-bond/seo-bond-example.pdf#page=1" target="_blank" rel="noopener"><img src="/assets/seo-bond/page-1.webp" width="827" height="1170" loading="lazy" alt="Учебный отчёт, страница 1. Главное для владельца"></a>
-<figcaption><label>Открыть страницу<select id="page">${options(pageNames)}</select></label><a id="openPdf" href="/assets/seo-bond/seo-bond-example.pdf" target="_blank" rel="noopener">Открыть PDF ↗</a></figcaption></figure></div></section>
+<figcaption><label>Открыть страницу<select id="page">${options(pageNames)}</select></label><a id="openPdf" href="/assets/seo-bond/seo-bond-example.pdf" target="_blank" rel="noopener">Открыть PDF ${arrow("ne")}</a></figcaption></figure></div></section>
 ${start(6)}<div class="progress"><p id="done" role="status">0 из 12</p><progress value="0" max="12"></progress><button id="reset">Начать заново</button></div>
-<div class="steps">${steps.map(([t,h,link],i)=>`<div><label><input type="checkbox" value="${i}"><strong>${num(i+1)}. ${t}</strong></label><p>${h}</p><a href="#${link}">К инструкции ↗</a></div>`).join('')}</div>
+<div class="steps">${steps.map(([t,h,link],i)=>`<div><label><input type="checkbox" value="${i}"><strong>${num(i+1)}. ${t}</strong></label><p>${h}</p><a href="#${link}">К инструкции ${arrow("ne")}</a></div>`).join('')}</div>
 <p class="note" id="saved">Отметки сохраняются только в этом браузере для одного текущего аудита. Домен и доступы не запоминаются.</p></section>
 ${start(7)}<div class="columns"><div><h3>Вопросы и ошибки</h3>${list(faq)}</div><div><h3>Короткий словарь</h3>${list(glossary)}</div></div>
 <details class="history"><summary>История версий</summary><div class="detail">${[
@@ -148,11 +153,11 @@ ${start(7)}<div class="columns"><div><h3>Вопросы и ошибки</h3>${li
  '0.3.0 · Обработка ошибок Метрики',
  '0.2.0 · Доверие и интервью с экспертом',
  '0.1.0 · Технический аудит и первые импорты'
-].map(v=>`<p>${v}</p>`).join('')}<a href="${repo}/blob/main/CHANGELOG.md">Полная история на GitHub ↗</a></div></details></section>
+].map(v=>`<p>${v}</p>`).join('')}<a href="${repo}/blob/main/CHANGELOG.md">Полная история на GitHub ${arrow("ne")}</a></div></details></section>
 </main>
 <footer><span class="tag">Автор SEO-BOND / <a href="/">Евгений Бондарчук</a></span><h2>Разберём твой сайт?</h2>
 <p>Я разрабатываю сайты и занимаюсь SEO. Собрал этот навык для своих проверок. Если нужен разбор вместе со мной, пришли адрес сайта и расскажи, что произошло.</p>
-<div class="buttons"><a class="btn red" href="https://t.me/nefedor">Обсудить аудит ↗</a><a href="/seo-prodvizhenie/">Как я работаю</a><a href="${repo}">GitHub ↗</a><a href="/cookie-policy/">Cookie</a></div></footer>
+<div class="buttons"><a class="btn red" href="https://t.me/nefedor">Обсудить аудит ${arrow("ne")}</a><a href="/seo-prodvizhenie/">Как я работаю</a><a href="${repo}">GitHub ${arrow("ne")}</a><a href="/cookie-policy/">Cookie</a></div></footer>
 </div><div id="toast" role="status"></div>
 </body></html>`;
 }

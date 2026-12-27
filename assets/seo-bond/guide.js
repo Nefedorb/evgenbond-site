@@ -3,6 +3,33 @@ const $=s=>document.querySelector(s);
 const all=s=>[...document.querySelectorAll(s)];
 const byId=id=>document.getElementById(id);
 const task=$('#task'),checks=all('.checks input'),none=checks.at(-1),source=$('#source');
+// The explanation is outside the checkbox label, so it never enters a prompt.
+let openHelp=null;
+function explain(button){
+ if(openHelp){
+  openHelp.setAttribute('aria-expanded','false');
+  byId(openHelp.getAttribute('aria-controls')).hidden=true;
+ }
+ openHelp=button;
+ if(!button)return;
+ button.setAttribute('aria-expanded','true');
+ const tip=byId(button.getAttribute('aria-controls'));
+ tip.hidden=false;
+ tip.classList.toggle('below',button.getBoundingClientRect().top-tip.offsetHeight<$('.rail').offsetHeight+8);
+}
+all('.help').forEach(button=>{
+ const choice=button.parentElement;
+ button.addEventListener('pointerenter',e=>{
+  if(e.pointerType==='mouse')explain(button);
+ });
+ choice.addEventListener('pointerleave',e=>{
+  if(e.pointerType==='mouse' && openHelp===button)explain(null);
+ });
+ button.addEventListener('click',e=>explain(openHelp===button && e.pointerType!=='mouse'?null:button));
+ button.addEventListener('blur',()=>{if(openHelp===button)explain(null)});
+});
+document.addEventListener('pointerdown',e=>{if(openHelp&&!openHelp.parentElement.contains(e.target))explain(null)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')explain(null)});
 const names=Object.fromEntries(checks.map(el=>[el.value,el.parentElement.textContent]));
 let chosenFeature=null,timer;
 function notice(message){
@@ -198,7 +225,7 @@ mode('agent');refresh(false);compose();
 function followHash(){if(location.hash)jump(location.hash.slice(1))}
 window.addEventListener('hashchange',followHash);
 document.fonts.ready.then(followHash);
-const nav=all('.rail a').slice(0,-1);
+const nav=all('.rail a');
 const chapters=all('.chapter');
 let current=null,scheduled=false;
 function indicateSection(){

@@ -5,7 +5,8 @@ export const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').rep
 export const num=n=>String(n).padStart(2,'0');
 export const labels={free:'Без аккаунтов',files:'Свои файлы',...Object.fromEntries(Object.entries(sources).map(([k,[v]])=>[k,v])),bb:'Только лаборатория'};
 export const options=items=>Object.entries(items).map(([k,v])=>`<option value="${k}">${esc(v)}</option>`).join('');
-export const copy=(label='Скопировать промт')=>`<button type="button" class="copy" data-copy>${label} <span aria-hidden="true">⧉</span></button>`;
+export const arrow=(direction='down')=>`<svg class="arrow ${direction}" aria-hidden="true" viewBox="0 0 20 20" width="18" height="18"><path d="M10 1v16m-7-7 7 7 7-7" fill="none" stroke="currentColor" stroke-width="2.6"/></svg>`;
+export const copy=(label='Скопировать промт')=>`<button type="button" class="copy" data-copy>${label} <img src="/assets/seo-bond/copy.svg" width="22" height="22" alt=""></button>`;
 // First ID within each range. Requirements describe data sources, not paid subscriptions.
 const ranges=[
  [1,'free','Папка навыка, Python и адрес проекта','Подготовить воспроизводимый запуск','Проверка среды не проверяет права в аналитике.'],
@@ -104,7 +105,7 @@ function feature(f){
  <div class="detail"><p>${esc(clean).replace(/\x60([^\x60]+)\x60/g,'<code>$1</code>')}</p>
  ${f.id===103?'<p>Окно «Аналитика» в описании этой функции относится к отдельной лаборатории BB.</p>':''}<dl><dt>Зачем</dt><dd>${why}</dd><dt>Подготовь</dt><dd>${input} · ${need(key)}</dd><dt>Результат</dt><dd>${output}</dd><dt>Учти</dt><dd>${limit}</dd></dl>
  <div class="snippet"><p class="payload">${esc(prompt)}</p>${copy()}</div>
- <div class="actions"><a href="#f-${f.id}">Ссылка на пункт ${f.id}</a>${bb?'':`<button data-feature="${f.id}">В помощник ↗</button>`}</div></div></details>`;
+ <div class="actions"><a href="#f-${f.id}">Ссылка на пункт ${f.id}</a>${bb?'':`<button data-feature="${f.id}">В помощник ${arrow("up")}</button>`}</div></div></details>`;
 }
 export function catalog(){
  validate();

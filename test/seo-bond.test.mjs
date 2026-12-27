@@ -5,7 +5,7 @@ import { ROOT, SITE_URL } from '../scripts/blog/config.mjs';
 import { html } from '../scripts/seo-bond/render.mjs';
 import { features,version,context } from '../scripts/seo-bond/catalog.mjs';
 import { tasks,roles } from '../scripts/seo-bond/tasks.mjs';
-import { sources,steps,repo } from '../scripts/seo-bond/guide.mjs';
+import { hints,sources,steps,repo } from '../scripts/seo-bond/guide.mjs';
 const page=html();
 
 test('SEO-BOND publishes every feature in HTML without offering private BB commands as public tools',()=>{
@@ -52,4 +52,36 @@ test('All eight preview images and the downloadable PDF exist, including the sha
  const pdf=await fs.readFile(ROOT+'/assets/seo-bond/seo-bond-example.pdf');
  assert.equal(pdf.subarray(0,5).toString(),'%PDF-');
  assert.equal(pdf.toString('latin1').match(/\/Type\s*\/Page\b/g)?.length,8);
+});
+
+test('Guide header matches the service page and navigation only links to guide sections',async()=>{
+ const service=await fs.readFile(ROOT+'/seo-prodvizhenie/index.html','utf8');
+ const header=s=>s.match(/<header class="development-nav">[\s\S]*?<\/header>/)[0];
+ assert.equal(header(page),header(service));
+ assert.ok(page.includes('href="/assets/site/service.css"'));
+ const rail=page.match(/<nav class="rail"[\s\S]*?<\/nav>/)[0];
+ assert.ok(!rail.includes('#top'));
+ const ids=[...rail.matchAll(/href="#([^"]+)"/g)].map(m=>m[1]);
+ assert.deepEqual(ids,[...rail.matchAll(/option value="([^"]+)"/g)].map(m=>m[1]));
+});
+
+test('Explain each data source separately from the value copied to the prompt',()=>{
+ assert.deepEqual(Object.keys(hints).sort(),Object.keys(sources).sort());
+ for(const key of Object.keys(sources)){
+  assert.ok(page.includes(`aria-controls="hint-${key}"`));
+  assert.ok(page.includes(`id="hint-${key}" hidden>${hints[key]}</div>`));
+ }
+ assert.match(sources.crux[0],/реальных посетителей/);
+ assert.match(sources.lh[0],/Тест скорости/);
+ assert.equal(page.match(/data-copy>/g).length,page.match(/src="\/assets\/seo-bond\/copy.svg"/g).length);
+});
+
+test('The page title, social preview and schema describe the same SEO audit skill',()=>{
+ const title=page.match(/<title>(.+?)<\/title>/)[1];
+ assert.ok(title.includes(tasks.length+' промта'));
+ assert.ok(page.includes(`property="og:title" content="${title}"`));
+ assert.match(page.replaceAll('<br>',''),/<h1>Скилл для SEO-аудита сайта/);
+ const graph=JSON.parse(page.match(/<script type="application\/ld\+json">(.+?)<\/script>/)[1])['@graph'];
+ assert.equal(graph[0].name,title);
+ assert.ok(page.includes(`name="description" content="${graph[0].description}"`));
 });
