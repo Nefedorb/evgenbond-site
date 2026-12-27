@@ -5,6 +5,10 @@ import matter from "gray-matter";
 import { BLOG_DIR, ROOT, SITE_URL } from "./config.mjs";
 
 const DOWNLOAD_DIRECTORY = "/assets/downloads/";
+const SEO_BOND_EXAMPLE_DOWNLOADS = new Set([
+  "/assets/seo-bond/seo-bond-example.pdf",
+  "/assets/seo-bond/full-audit-0120/seo-bond-full-audit-v0.12.0.pdf"
+]);
 const MAX_DOWNLOAD_SIZE = 20 * 1024 * 1024;
 const DOWNLOAD_EXTENSIONS = new Set([
   "pdf", "doc", "docx", "rtf", "odt",
@@ -285,7 +289,7 @@ function validateDownload(downloadPath, sourceFile, fieldName) {
 
   if (
     /^https?:\/\//i.test(normalizedPath) ||
-    (!normalizedPath.startsWith(DOWNLOAD_DIRECTORY) && normalizedPath !== "/assets/seo-bond/seo-bond-example.pdf") ||
+    (!normalizedPath.startsWith(DOWNLOAD_DIRECTORY) && !SEO_BOND_EXAMPLE_DOWNLOADS.has(normalizedPath)) ||
     normalizedPath.includes("..") ||
     normalizedPath.includes("?") ||
     normalizedPath.includes("#")

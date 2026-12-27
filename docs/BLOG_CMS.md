@@ -3,7 +3,7 @@
 ## Как устроено
 - Статьи лежат в `content/blog/*.md`.
 - Картинки для статей и shared links лежат в `assets/blog` или в корне сайта, если это общий файл вроде `/sharedlink.jpg`.
-- Файлы для скачивания из статей лежат в `assets/downloads`. Статья про SEO-BOND использует существующий отчёт руководства `/assets/seo-bond/seo-bond-example.pdf`.
+- Файлы для скачивания из статей лежат в `assets/downloads`. Для учебных PDF из руководства SEO-BOND указывай точные пути в `SEO_BOND_EXAMPLE_DOWNLOADS` в `scripts/blog/content.mjs`. Статья использует тот же PDF 0.12.0, что и руководство.
 - Онлайн-редактор: Pages CMS, конфигурация в `.pages.yml`.
 - Публикация: `npm run build` собирает статический сайт в `_site`.
 - GitHub Pages публикует `_site` через workflow `.github/workflows/pages.yml`.
