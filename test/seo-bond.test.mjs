@@ -14,9 +14,23 @@ test('SEO-BOND publishes every feature in HTML without offering private BB comma
   const block=page.split(`id="f-${id}"`)[1]?.split('</details>')[0];
   assert.ok(block?.includes(name),'missing '+id);
   assert.ok(block.includes('data-copy')&&block.includes('<dt>Результат</dt>'));
-  const privateTool=id===110||id>=133;
+  const privateTool=id===110||(id>=133&&id<=140);
   assert.equal(context(id)[1]==='bb',privateTool);
   assert.equal(block.includes('data-feature'),!privateTool);
+ }
+});
+test('Full audits can start with a URL and describe missing inputs in the finished report',()=>{
+ const [,required,request,,follow]=tasks[6];
+ assert.equal(required,'');
+ for(const phrase of ['Метрики','Search Console','ЭПОС','E-E-A-T','coverage.json','full-report','карту целевых страниц','подтверждённые обращения']){
+  assert.ok(request.toLowerCase().includes(phrase.toLowerCase()),phrase);
+ }
+ assert.match(follow,/PDF.*Markdown/);
+ const report=page.split('id="report"')[1].split('</section>')[0];
+ assert.match(report,/id="full-report"/);
+ for(const id of [91,141,142,143,144]) assert.ok(report.includes(`href="#f-${id}"`));
+ for(const option of ['--output checked','--report checked/REPORT.md']){
+  assert.ok(report.includes('full-report --input coverage.json '+option));
  }
 });
 test('Every prompt is addressable, has a useful next step and refers to documented sources',()=>{

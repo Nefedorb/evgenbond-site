@@ -134,7 +134,7 @@ dt{font-weight:600;font-size:13px;padding-top:2px}
 #count{margin:20px 0;color:#575757}
 .group[open]>summary,.role[open]>summary{color:var(--red)}
 .result{font-weight:650}
-.report{align-items:start}
+.report{align-items:start;margin-top:clamp(28px,4vw,56px)}
 .bars{margin:24px 0}
 .bars span{display:flex;justify-content:space-between;font:14px var(--mono)}
 .bars i{display:block;background:var(--red);height:17px;width:75%;margin:7px 0 15px}

@@ -35,6 +35,8 @@ const code=(text,label='Скопировать')=>`<div class="snippet"><pre cla
 const list=pairs=>pairs.map(([title,text])=>`<details><summary>${title}</summary><p class="detail">${text}</p></details>`).join('');
 const install=`Установи SEO-BOND из ${repo} в .agents/skills/seo-yandex текущего проекта для Codex. Сначала проверь существующую установку и локальные изменения, ничего не перезаписывай. Прочитай SKILL.md, проверь Python 3.10+, создай отдельное виртуальное окружение и установи requirements.txt. Выполни scripts/verify_package.py и scripts/seo.py doctor из папки навыка. Сообщи версию, ошибки и доступные режимы. Без подключения аккаунтов, платных запросов и правок сайта.`;
 const first=`Используй SEO-BOND для [адрес сайта]. Спроси, какой результат важен бизнесу. Создай отдельный project.json за пределами навыка. Без авторизации проверь до 25 публичных страниц, robots.txt и Sitemap. Сохрани снимок, REPORT.md и actions.csv в новой папке проекта. Покажи три главных замечания, URL, доказательства и критерии приёмки. Не делай выводов о позициях и заявках без данных. Сайт не меняй.`;
+const assembleReport='python scripts/seo.py full-report --input coverage.json --output checked';
+const verifyReport='python scripts/seo.py full-report --input coverage.json --report checked/REPORT.md';
 const google=String.raw`$base = "$env:LOCALAPPDATA\SEO-BOND"
 python -m venv "$base\gsc-runtime"
 $py = "$base\gsc-runtime\Scripts\python.exe"
@@ -125,14 +127,33 @@ ${start(3)}<p class="intro">Подключай источник под зада�
 ${connections()}<p class="note">Локальная обработка сохранённых файлов не расходует квоты API. Доступность и стоимость внешнего сервиса зависят от твоего аккаунта. Инструкции открываются на GitHub и сайтах соответствующих сервисов.</p></section>
 ${start(4)}<p class="intro">42 готовых запроса. Выбери свою роль, скопируй текст или передай задачу в помощник, чтобы добавить адрес сайта и источники.</p>
 ${library()}</section>
-${start(5)}<div class="columns report"><div>
+${start(5)}<p class="intro">В начале полного аудита видно, что проверено, где лежат доказательства и за какую задачу взяться первой.</p>
+<details id="full-report" open><summary>Что входит в полный аудит</summary><div class="detail">
+<ol>
+<li><a href="#f-141">Охват и подключения</a>. По каждому источнику указаны статус и результат. Если доступ нужен, проверка частичная или произошла ошибка, в отчёте будет причина. Это касается и Яндекс Метрики, и Search Console, даже если ты начал с одной ссылки на сайт.</li>
+<li><a href="#f-142">Поисковые входы и обращения</a>. Если есть данные, отчёт показывает отдельно для Яндекса и Google клики, известные страницы входа, цели и подтверждённые заявки. Пропуск виден рядом с цифрами.</li>
+<li><a href="#f-143">Карта целевых страниц</a>. Видно, зачем нужен URL, какой ответ он отдаёт, что известно об индексации и какие данные поиска есть.</li>
+<li><a href="#f-91">ЭПОС и E-E-A-T</a>. Отдельная глава с примерами на страницах, выводами и задачами по доверию.</li>
+<li><a href="#f-144">Ближайшие действия</a>. До трёх задач с адресом, основанием и условием приёмки.</li>
+</ol>
+<p>Агент собирает исходники, готовит Markdown и проверяет его до PDF. Если в отчёте пропал раздел или остался неучтённый результат проверки, сборка сообщает об этом.</p>
+<div class="actions"><button type="button" class="sub" data-task="6">Составить промт для полного аудита ${arrow('up')}</button><a href="${repo}/blob/main/references/full-report.md">Формат манифеста на GitHub ${arrow('ne')}</a></div>
+</div></details>
+<details><summary>Команды сборки и проверки</summary><div class="detail">
+<p>Когда агент подготовит черновик, файлы проверок и <code>coverage.json</code>, запусти из папки навыка. Если манифест лежит в папке проекта, подставь его путь.</p>
+${code(assembleReport)}
+<p>После редактирования проверь именно тот Markdown, который пойдёт в PDF.</p>
+${code(verifyReport)}
+<p>Для PDF понадобится доступный рендерер. Если его нет, агент сможет передать проверенный <code>REPORT.md</code> и <code>coverage-check.json</code>.</p>
+</div></details>
+<div class="columns report"><div>
 <h3>Куда делись 100 кликов?</h3>
 <p>У вымышленной мебельной мастерской было 400 кликов из Google за четыре недели. В следующие четыре осталось 300. Открываем отчёт и идём от общей цифры к конкретному URL.</p>
 <div class="bars"><span>До <strong>400</strong></span><i></i><span>После <strong>300</strong></span><i></i></div>
 <p>90 из 100 потерянных кликов пришлись на страницу кухонь. В HTML нашёлся <code>noindex</code>. Когда он там появился? Пока не знаем. Вот тут обычно и хочется придумать уверенное объяснение. Лучше открыть историю релизов.</p>
 <div class="jumps"><button data-page="3">04 / Разбор потерь ${arrow("ne")}</button><button data-page="5">06 / Скорость и доверие ${arrow("ne")}</button><button data-page="6">07 / Приёмка ${arrow("ne")}</button></div>
 <a class="btn red" href="/assets/seo-bond/seo-bond-example.pdf" download>Скачать PDF · 8 страниц ${arrow("down")}</a>
-<p class="muted">Учебные данные. PDF оформлен в отдельном шаблоне лаборатории. В зависимости от запуска публичный навык сохраняет Markdown, JSON и CSV.</p>
+<p class="muted">Этот учебный PDF подготовлен до версии 0.12.0. Он показывает, как читать выводы и доказательства. Состав текущего полного аудита описан выше.</p>
 </div>
 <figure><div class="flip"><button id="prev" aria-label="Предыдущая страница">${arrow("left")}</button><span id="caption" aria-live="polite">01 / Главное для владельца</span><button id="next" aria-label="Следующая страница">${arrow("right")}</button></div>
 <a id="sheet" href="/assets/seo-bond/seo-bond-example.pdf#page=1" target="_blank" rel="noopener"><img src="/assets/seo-bond/page-1.webp" width="827" height="1170" loading="lazy" alt="Учебный отчёт, страница 1. Главное для владельца"></a>
@@ -142,6 +163,7 @@ ${start(6)}<div class="progress"><p id="done" role="status">0 из 12</p><progre
 <p class="note" id="saved">Отметки сохраняются только в этом браузере для одного текущего аудита. Домен и доступы не запоминаются.</p></section>
 ${start(7)}<div class="columns"><div><h3>Вопросы и ошибки</h3>${list(faq)}</div><div><h3>Короткий словарь</h3>${list(glossary)}</div></div>
 <details class="history"><summary>История версий</summary><div class="detail">${[
+ '0.12.0 · Проверка охвата перед PDF, входы и обращения, карта URL и ближайшие действия',
  '0.11.0 · Каталоги, логи и выборочная проверка URL',
  '0.10.0 · Журнал внедрения и повторные измерения',
  '0.9.0 · Обращения из поиска и сверка с целями',
