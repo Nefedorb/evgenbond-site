@@ -1,0 +1,38 @@
+{
+  "schema": "seo-bond/conversions/1",
+  "website": "https://example.com/",
+  "source": "yandex_organic",
+  "begin": "2026-09-29",
+  "end": "2026-10-26",
+  "execution_status": "partial",
+  "clicks": null,
+  "visible_sessions": 42,
+  "sessions": 64,
+  "confirmed": null,
+  "goals": {
+    "1": {
+      "name": "Кнопка связи",
+      "visits": 1,
+      "reaches": 1
+    }
+  },
+  "pages": [
+    {
+      "url": "https://example.com/",
+      "clicks": null,
+      "sessions": 25,
+      "confirmed": null,
+      "goals": {}
+    },
+    {
+      "url": "https://example.com/kitchens/",
+      "clicks": null,
+      "sessions": 17,
+      "confirmed": null,
+      "goals": {}
+    }
+  ],
+  "warnings": [
+    "У 22 визитов входной адрес не раскрыт. Клики и подтверждённые заявки из Яндекса неизвестны."
+  ]
+}

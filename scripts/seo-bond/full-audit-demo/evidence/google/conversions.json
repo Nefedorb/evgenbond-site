@@ -1,0 +1,45 @@
+{
+  "schema": "seo-bond/conversions/1",
+  "website": "https://example.com/",
+  "source": "google_organic",
+  "begin": "2026-09-29",
+  "end": "2026-10-26",
+  "execution_status": "partial",
+  "clicks": 300,
+  "visible_sessions": 250,
+  "sessions": 270,
+  "confirmed": 5,
+  "goals": {
+    "1": {
+      "name": "Кнопка связи",
+      "visits": 12,
+      "reaches": 14
+    }
+  },
+  "pages": [
+    {
+      "url": "https://example.com/kitchens/",
+      "clicks": 70,
+      "sessions": 74,
+      "confirmed": 2,
+      "goals": {}
+    },
+    {
+      "url": "https://example.com/",
+      "clicks": 100,
+      "sessions": 86,
+      "confirmed": 2,
+      "goals": {}
+    },
+    {
+      "url": "https://example.com/blog/materials/",
+      "clicks": 30,
+      "sessions": 90,
+      "confirmed": 1,
+      "goals": {}
+    }
+  ],
+  "warnings": [
+    "У 20 визитов входной адрес не раскрыт. Реестр обращений по Google доступен."
+  ]
+}

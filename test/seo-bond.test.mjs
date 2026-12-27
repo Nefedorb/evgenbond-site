@@ -59,13 +59,21 @@ test('Canonical, structured data and public links describe the same version and 
   assert.ok((await fs.readFile(ROOT+'/'+source,'utf8')).includes('href="/seo-bond/"'));
  }
 });
-test('All eight preview images and the downloadable PDF exist, including the share image',async()=>{
- for(const file of ['cover.png',...Array.from({length:8},(_,i)=>'page-'+(i+1)+'.webp')]){
-  assert.ok((await fs.stat(ROOT+'/assets/seo-bond/'+file)).size>5000);
+test('The full audit download, preview assets and shortcuts match the PDF pagination',async()=>{
+ const [,pdfUrl,previewDir]=page.match(/id="sheet" href="([^"]+)#page=1" data-preview-dir="([^"]+)"/);
+ const [,pageOptions]=page.match(/<select id="page">(.+?)<\/select>/);
+ const count=pageOptions.match(/<option /g).length;
+ assert.ok(page.includes(`href="${pdfUrl}" download>Скачать PDF · ${count} страниц`));
+ for(const [,index] of page.matchAll(/data-page="(\d+)"/g)){
+  assert.ok(Number(index)>0&&Number(index)<count);
  }
- const pdf=await fs.readFile(ROOT+'/assets/seo-bond/seo-bond-example.pdf');
+ for(let i=1;i<=count;i++){
+  assert.ok((await fs.stat(ROOT+previewDir+'/page-'+i+'.webp')).size>5000);
+ }
+ assert.ok((await fs.stat(ROOT+'/assets/seo-bond/cover.png')).size>5000);
+ const pdf=await fs.readFile(ROOT+pdfUrl);
  assert.equal(pdf.subarray(0,5).toString(),'%PDF-');
- assert.equal(pdf.toString('latin1').match(/\/Type\s*\/Page\b/g)?.length,8);
+ assert.equal(pdf.toString('latin1').match(/\/Type\s*\/Page\b/g)?.length,count);
 });
 
 test('Guide header matches the service page and navigation only links to guide sections',async()=>{

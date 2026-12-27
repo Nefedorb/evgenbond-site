@@ -160,15 +160,17 @@ $('#search').addEventListener('input',filter);
 source.addEventListener('change',filter);
 $('#clear').onclick=clearFilters;
 const pageSelect=$('#page');
+const sheet=$('#sheet');
+const pageImage=sheet.querySelector('img');
 function showPage(n){
  const total=pageSelect.length;
  const p=(n+total)%total;
  pageSelect.selectedIndex=p;
  const title=pageSelect.options[p].text;
  $('#caption').textContent=String(p+1).padStart(2,'0')+' / '+title;
- $('#sheet img').src='/assets/seo-bond/page-'+(p+1)+'.webp';
- $('#sheet img').alt='Учебный отчёт, страница '+(p+1)+'. '+title;
- $('#sheet').href=$('#openPdf').href='/assets/seo-bond/seo-bond-example.pdf#page='+(p+1);
+ pageImage.src=sheet.dataset.previewDir+'/page-'+(p+1)+'.webp';
+ pageImage.alt='Учебный отчёт, страница '+(p+1)+'. '+title;
+ sheet.hash=$('#openPdf').hash='page='+(p+1);
 }
 $('#prev').onclick=()=>showPage(pageSelect.selectedIndex-1);
 $('#next').onclick=()=>showPage(pageSelect.selectedIndex+1);

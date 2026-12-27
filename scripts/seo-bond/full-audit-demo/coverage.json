@@ -1,0 +1,158 @@
+{
+  "schema": "seo-bond/full-report/1",
+  "website": "https://example.com/",
+  "draft": "draft.md",
+  "evidence_dirs": [
+    "evidence"
+  ],
+  "checks": {
+    "technical": {
+      "status": "measured",
+      "result": "Обошли 24 из 36 URL Sitemap и один старый адрес.",
+      "section": "Техника и путь к заказу",
+      "files": [
+        "evidence/observations.md"
+      ]
+    },
+    "index": {
+      "status": "partial",
+      "result": "Google: сведения для трёх из четырёх целевых URL. По Яндексу данных нет.",
+      "section": "Техника и путь к заказу",
+      "files": [
+        "evidence/observations.md"
+      ]
+    },
+    "metrica": {
+      "status": "partial",
+      "result": "Итоги органики доступны. Часть входных URL не раскрыта.",
+      "section": "Поисковые входы и обращения",
+      "files": [
+        "evidence/observations.md"
+      ]
+    },
+    "gsc": {
+      "status": "measured",
+      "result": "Сверены клики и показы в веб-поиске за два окна по 28 дней.",
+      "section": "Динамика кликов Google",
+      "files": [
+        "evidence/observations.md"
+      ]
+    },
+    "webmaster": {
+      "status": "access_required",
+      "result": "Для проверки страниц и кликов нужны права на ресурс."
+    },
+    "ga4": {
+      "status": "not_connected",
+      "result": "По учебному условию ресурс GA4 отсутствует."
+    },
+    "wordstat": {
+      "status": "error",
+      "result": "Учебный экспорт вернул HTTP 503. Частотность не оценивалась."
+    },
+    "conversions": {
+      "status": "partial",
+      "result": "Метрика и журнал сверены по периодам. Подтверждения доступны только для Google.",
+      "section": "Поисковые входы и обращения",
+      "files": [
+        "evidence/google/conversions.json",
+        "evidence/yandex/conversions.json"
+      ]
+    },
+    "targets": {
+      "status": "partial",
+      "result": "Назначение и HTTP проверены для четырёх URL. Индекс известен в пределах выборки.",
+      "section": "Карта целевых страниц",
+      "files": [
+        "evidence/growth.json"
+      ]
+    },
+    "content": {
+      "status": "measured",
+      "result": "Сверены предложение, заголовки и путь к заказу на четырёх страницах.",
+      "section": "Техника и путь к заказу",
+      "files": [
+        "evidence/observations.md"
+      ]
+    },
+    "local": {
+      "status": "not_provided",
+      "result": "Карточки компании и отзывы не переданы."
+    },
+    "trust": {
+      "status": "partial",
+      "result": "Проверены четыре страницы и образец договора. Не хватает независимых подтверждений.",
+      "section": "Доверие · ЭПОС Яндекса и E-E-A-T Google",
+      "files": [
+        "evidence/observations.md"
+      ]
+    },
+    "speed": {
+      "status": "measured",
+      "result": "Три мобильных замера страницы кухонь в одном профиле.",
+      "section": "Скорость и полевые данные",
+      "files": [
+        "evidence/observations.md"
+      ]
+    },
+    "crux": {
+      "status": "partial",
+      "result": "Есть полевой срез домена. Данных для URL нет.",
+      "section": "Скорость и полевые данные",
+      "files": [
+        "evidence/observations.md"
+      ]
+    },
+    "diagnostics": {
+      "status": "measured",
+      "result": "Потери Google разложены по URL, показам и CTR.",
+      "section": "Динамика кликов Google",
+      "files": [
+        "evidence/observations.md"
+      ]
+    },
+    "recheck": {
+      "status": "partial",
+      "result": "Переход восстановлен. Заголовки сервера и переобход не подтверждены.",
+      "section": "Повторный замер после правок",
+      "files": [
+        "evidence/observations.md"
+      ]
+    },
+    "catalog": {
+      "status": "not_applicable",
+      "result": "Сайт услуг без товарных фильтров."
+    },
+    "logs": {
+      "status": "out_of_scope",
+      "result": "Анализ серверных логов исключён из задания."
+    },
+    "cms": {
+      "status": "not_provided",
+      "result": "Реестр страниц из CMS не передан."
+    }
+  },
+  "actions": [
+    {
+      "title": "Снять запрет с целевой страницы",
+      "url": "https://example.com/kitchens/",
+      "check": "technical",
+      "basis": "HTTP 200 и noindex в исходном HTML от 27 октября. По Google здесь потеряно 90 кликов.",
+      "acceptance": "Сохранить опубликованный HTML и заголовки без запрета. После переобхода сверить URL Inspection."
+    },
+    {
+      "title": "Восстановить ссылку на расчёт",
+      "url": "https://example.com/blog/materials/",
+      "check": "technical",
+      "basis": "В исходном снимке переход на /old-kitchen/ давал 404.",
+      "acceptance": "Ссылка ведёт прямо на /kitchens/ с HTTP 200. В учебном повторном замере уже подтверждено."
+    },
+    {
+      "title": "Уточнить условия обещанного срока",
+      "url": "https://example.com/kitchens/",
+      "check": "trust",
+      "basis": "Заявленные 14 дней уточняются в договоре. Пример выполненного заказа с датами отсутствует.",
+      "acceptance": "На странице рядом с расчётом есть точка отсчёта, состав цены и подтверждение срока. Если подтверждения нет, точный срок убран."
+    }
+  ]
+}

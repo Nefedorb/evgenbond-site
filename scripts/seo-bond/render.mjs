@@ -16,7 +16,10 @@ const sections=[
  ['route','Чек-лист','Аудит за 12 шагов'],
  ['faq','Справка','Если что-то пошло не так']
 ];
-const pageNames=['Главное для владельца','Охват и качество данных','Технические задачи','Потерянные клики','Визиты и обращения','Скорость и доверие','Проверка релиза','План на 30 дней'];
+const demoDir='/assets/seo-bond/full-audit-0120';
+const demoPdf=demoDir+'/seo-bond-full-audit-v0.12.0.pdf';
+const pageNames=['Главное для владельца','Охват и подключения','Три действия и техника','Клики, ЭПОС и E-E-A-T','Скорость и повторный замер','Входы и заявки','Карта целевых URL'];
+const demoJumps=[1,2,3,5,6];
 const title=`SEO-аудит сайта с ИИ — скилл для Codex и ${tasks.length} промта | SEO-BOND`;
 const intro=`Скачай SEO-скилл для анализа сайта с помощью ИИ. Технический аудит, проверка индексации, Яндекс Метрика и Google Search Console. Инструкция и ${tasks.length} готовых промта.`;
 const url=SITE_URL+'/seo-bond/';
@@ -147,17 +150,17 @@ ${code(verifyReport)}
 <p>Для PDF понадобится доступный рендерер. Если его нет, агент сможет передать проверенный <code>REPORT.md</code> и <code>coverage-check.json</code>.</p>
 </div></details>
 <div class="columns report"><div>
-<h3>Куда делись 100 кликов?</h3>
-<p>У вымышленной мебельной мастерской было 400 кликов из Google за четыре недели. В следующие четыре осталось 300. Открываем отчёт и идём от общей цифры к конкретному URL.</p>
+<h3>Полный аудит мебельной мастерской</h3>
+<p>У вымышленной мастерской стало на 100 кликов из Google меньше. В журнале осталось пять подтверждённых заявок. Отчёт показывает, где просел поиск, что мешает заказу и как принять первые правки.</p>
 <div class="bars"><span>До <strong>400</strong></span><i></i><span>После <strong>300</strong></span><i></i></div>
-<p>90 из 100 потерянных кликов пришлись на страницу кухонь. В HTML нашёлся <code>noindex</code>. Когда он там появился? Пока не знаем. Вот тут обычно и хочется придумать уверенное объяснение. Лучше открыть историю релизов.</p>
-<div class="jumps"><button data-page="3">04 / Разбор потерь ${arrow("ne")}</button><button data-page="5">06 / Скорость и доверие ${arrow("ne")}</button><button data-page="6">07 / Приёмка ${arrow("ne")}</button></div>
-<a class="btn red" href="/assets/seo-bond/seo-bond-example.pdf" download>Скачать PDF · 8 страниц ${arrow("down")}</a>
-<p class="muted">Этот учебный PDF подготовлен до версии 0.12.0. Он показывает, как читать выводы и доказательства. Состав текущего полного аудита описан выше.</p>
+<p>На второй странице цветные статусы помогают увидеть частичные проверки, недостающие права и ошибки выгрузки. Причина и доступные данные указаны рядом.</p>
+<div class="jumps">${demoJumps.map(i=>`<button data-page="${i}">${num(i+1)} / ${pageNames[i]} ${arrow("ne")}</button>`).join('')}</div>
+<a class="btn red" href="${demoPdf}" download>Скачать PDF · ${pageNames.length} страниц ${arrow("down")}</a>
+<p class="muted">Учебные данные. Отчёт собран и проверен в SEO-BOND 0.12.0, PDF оформлен в шаблоне лаборатории.</p>
 </div>
 <figure><div class="flip"><button id="prev" aria-label="Предыдущая страница">${arrow("left")}</button><span id="caption" aria-live="polite">01 / Главное для владельца</span><button id="next" aria-label="Следующая страница">${arrow("right")}</button></div>
-<a id="sheet" href="/assets/seo-bond/seo-bond-example.pdf#page=1" target="_blank" rel="noopener"><img src="/assets/seo-bond/page-1.webp" width="827" height="1170" loading="lazy" alt="Учебный отчёт, страница 1. Главное для владельца"></a>
-<figcaption><label>Открыть страницу<select id="page">${options(pageNames)}</select></label><a id="openPdf" href="/assets/seo-bond/seo-bond-example.pdf" target="_blank" rel="noopener">Открыть PDF ${arrow("ne")}</a></figcaption></figure></div></section>
+<a id="sheet" href="${demoPdf}#page=1" data-preview-dir="${demoDir}" target="_blank" rel="noopener"><img src="${demoDir}/page-1.webp" width="827" height="1170" loading="lazy" alt="Учебный отчёт, страница 1. Главное для владельца"></a>
+<figcaption><label>Открыть страницу<select id="page">${options(pageNames)}</select></label><a id="openPdf" href="${demoPdf}#page=1" target="_blank" rel="noopener">Открыть PDF ${arrow("ne")}</a></figcaption></figure></div></section>
 ${start(6)}<div class="progress"><p id="done" role="status">0 из 12</p><progress value="0" max="12"></progress><button id="reset">Начать заново</button></div>
 <div class="steps">${steps.map(([t,h,link],i)=>`<div><label><input type="checkbox" value="${i}"><strong>${num(i+1)}. ${t}</strong></label><p>${h}</p><a href="#${link}">К инструкции ${arrow("ne")}</a></div>`).join('')}</div>
 <p class="note" id="saved">Отметки сохраняются только в этом браузере для одного текущего аудита. Домен и доступы не запоминаются.</p></section>

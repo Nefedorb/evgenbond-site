@@ -1,0 +1,88 @@
+{
+  "website": "https://example.com/",
+  "index_date": "2026-10-25",
+  "windows": [
+    {
+      "begin": "2026-09-29",
+      "end": "2026-10-26",
+      "region": "Россия",
+      "timezone": "Europe/Moscow"
+    }
+  ],
+  "pages": [
+    {
+      "url": "https://example.com/",
+      "format": "Главная",
+      "intent": "Выбрать направление",
+      "expected": "yes",
+      "status": 200,
+      "index": "in_sample",
+      "current": {
+        "impressions": 2000,
+        "clicks": 100
+      }
+    },
+    {
+      "url": "https://example.com/kitchens/",
+      "format": "Услуга",
+      "intent": "Заказать расчёт кухни",
+      "expected": "yes",
+      "status": 200,
+      "index": "not_in_sample",
+      "current": {
+        "impressions": 2000,
+        "clicks": 70
+      }
+    },
+    {
+      "url": "https://example.com/blog/materials/",
+      "format": "Статья",
+      "intent": "Выбрать материал",
+      "expected": "yes",
+      "status": 200,
+      "index": "in_sample",
+      "current": {
+        "impressions": 1000,
+        "clicks": 30
+      }
+    },
+    {
+      "url": "https://example.com/contacts/",
+      "format": "Контакты",
+      "intent": "Связаться с мастерской",
+      "expected": "yes",
+      "status": 200,
+      "index": "unknown",
+      "current": null
+    }
+  ],
+  "formats": [
+    {
+      "format": "Главная",
+      "pages": 1,
+      "measured": 1,
+      "clicks": 100
+    },
+    {
+      "format": "Услуга",
+      "pages": 1,
+      "measured": 1,
+      "clicks": 70
+    },
+    {
+      "format": "Статья",
+      "pages": 1,
+      "measured": 1,
+      "clicks": 30
+    },
+    {
+      "format": "Контакты",
+      "pages": 1,
+      "measured": 0,
+      "clicks": null
+    }
+  ],
+  "warnings": [
+    "Метрики и индексная выборка относятся к Google. Отсутствие URL в выборке не доказывает его состояние во всём индексе. Все четыре страницы из карты нужны в поиске."
+  ]
+}
