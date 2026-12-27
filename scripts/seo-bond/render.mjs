@@ -36,7 +36,7 @@ function start(i){
 }
 const code=(text,label='Скопировать')=>`<div class="snippet"><pre class="payload">${esc(text)}</pre>${copy(label)}</div>`;
 const list=pairs=>pairs.map(([title,text])=>`<details><summary>${title}</summary><p class="detail">${text}</p></details>`).join('');
-const install=`Установи SEO-BOND из ${repo} в .agents/skills/seo-yandex текущего проекта для Codex. Сначала проверь существующую установку и локальные изменения, ничего не перезаписывай. Прочитай SKILL.md, проверь Python 3.10+, создай отдельное виртуальное окружение и установи requirements.txt. Выполни scripts/verify_package.py и scripts/seo.py doctor из папки навыка. Сообщи версию, ошибки и доступные режимы. Без подключения аккаунтов, платных запросов и правок сайта.`;
+const install=`Установи SEO-BOND из ${repo} в .agents/skills/seo-yandex текущего проекта для Codex. Сначала проверь существующую установку и локальные изменения, ничего не перезаписывай. Прочитай SKILL.md, проверь Python 3.10+, создай отдельное виртуальное окружение и установи requirements.txt. Выполни scripts/verify_package.py и scripts/seo.py doctor из папки навыка. В конце напиши, какая версия установлена, прошли ли обе проверки и какие команды доступны. Если возникла проблема, скажи, на каком шаге остановился и что сделать дальше. Без подключения аккаунтов, платных запросов и правок сайта.`;
 const first=`Используй SEO-BOND для [адрес сайта]. Спроси, какой результат важен бизнесу. Создай отдельный project.json за пределами навыка. Без авторизации проверь до 25 публичных страниц, robots.txt и Sitemap. Сохрани снимок, REPORT.md и actions.csv в новой папке проекта. Покажи три главных замечания, URL, доказательства и критерии приёмки. Не делай выводов о позициях и заявках без данных. Сайт не меняй.`;
 const assembleReport='python scripts/seo.py full-report --input coverage.json --output checked';
 const verifyReport='python scripts/seo.py full-report --input coverage.json --report checked/REPORT.md';
@@ -110,15 +110,18 @@ ${start(0)}
 <div id="after"></div></div></div>
 <p class="note">Скопируй промт в Codex или другого агента, который умеет работать с файлами и запускать Python. Сама страница не сканирует сайт. Если запускаешь впервые, начни с <a href="#install">установки</a>.</p></section>
 ${start(1)}
-<div class="columns"><div><h3>01. Установи навык</h3><p>SEO-BOND — название проекта. Внутри Codex он называется <code>seo-yandex</code>. Открой папку своего проекта и выбери удобный способ.</p>
+<div class="columns"><div><h3>01. Установи навык</h3><p>Открой в Codex папку своего проекта. В списке навыков SEO-BOND называется <code>seo-yandex</code>.</p>
 <div class="tabs"><button data-mode="agent" aria-pressed="true">Через агента</button><button data-mode="manual" aria-pressed="false">Вручную</button></div>
-<div id="agent">${code(install,'Скопировать промт')}</div>
-<div id="manual"><p>Нужны Git и Python 3.10 или новее. Из корня проекта в активном виртуальном окружении выполни команды по очереди.</p>${code(`git clone ${repo}.git .agents/skills/seo-yandex
+<div id="agent"><p>Нажми «Скопировать промт» и отправь его в чат Codex в папке проекта.</p>
+${code(install,'Скопировать промт')}
+<p class="note">Агент сообщит, какая версия SEO-BOND установлена и прошли ли проверки. Если что-то помешает установке, он объяснит, на каком шаге остановился и что сделать дальше.</p></div>
+<div id="manual"><p>Понадобятся Git и Python 3.10 или новее. Открой терминал в папке проекта, активируй виртуальное окружение и выполни команды по очереди.</p>${code(`git clone ${repo}.git .agents/skills/seo-yandex
 cd .agents/skills/seo-yandex
 python -m pip install -r requirements.txt
 python scripts/verify_package.py
-python scripts/seo.py doctor`)}</div>
-<p class="note">В результате verify_package ищи valid со значением true. Команда doctor покажет версию и доступные режимы. Если папка уже существует, смотри <a href="#faq">обновление</a>.</p></div>
+python scripts/seo.py doctor`,'Скопировать команды')}
+<p class="note">После <code>verify_package.py</code> ищи <code>"valid": true</code>. Это значит, что файлы навыка прошли проверку целостности. Команда <code>doctor</code> покажет установленную версию и доступные команды.</p>
+<p>Если SEO-BOND уже установлен, открой <a href="#faq">«Как обновиться?» в справке</a>.</p></div></div>
 <div><h3>02. Получи первый отчёт</h3><p>Перезапусти сессию агента после установки. Замени адрес в квадратных скобках. Начни с одного сайта без подключения аналитики.</p>
 ${code(first,'Скопировать промт')}
 <details><summary>Как запустить аудит вручную</summary><div class="detail"><p>Сохрани в корне проекта файл project.json с данными своего сайта. Замени пример домена, региона и часового пояса.</p>
