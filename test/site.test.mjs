@@ -217,6 +217,14 @@ test("download blocks accept common formats and render downloadable cards", () =
   assert.doesNotMatch(html, /article-download-icon[^]*?<svg/);
 });
 
+test("an optional SEO title preserves the visible heading and the default for other posts", () => {
+  const data = createTestPostData([{ type: "text", body: "Текст." }]);
+  const html = renderPost(validatePost({ ...data, seoTitle: "Поиск & заявки" }, "", "title.md"));
+  assert.match(html, /<title>Поиск &amp; заявки<\/title>/);
+  assert.match(html, /<h1>Тестовая статья<\/h1>/);
+  assert.match(renderPost(validatePost(data, "", "default.md")), /<title>Тестовая статья — evgenbond.ru<\/title>/);
+});
+
 test("download validation rejects unsafe, missing, and unsupported files", () => {
   const validateDownload = (file) => validatePost(createTestPostData([{
     type: "download",
@@ -224,6 +232,8 @@ test("download validation rejects unsafe, missing, and unsupported files", () =>
     title: "Файл"
   }]), "", "invalid-download.md");
 
+  assert.doesNotThrow(() => validateDownload("/assets/seo-bond/seo-bond-example.pdf"));
+  assert.throws(() => validateDownload("/assets/seo-bond/other.pdf"), /локальным путём/);
   assert.throws(() => validateDownload("https://example.com/file.pdf"), /локальным путём/);
   assert.throws(() => validateDownload("/assets/downloads/../secret.pdf"), /локальным путём/);
   assert.throws(() => validateDownload("/assets/downloads/missing.pdf"), /не найден/);

@@ -31,6 +31,10 @@ content:
         label: Заголовок
         type: string
         required: true
+      - name: seoTitle
+        label: Заголовок для поиска и соцсетей
+        type: string
+        description: "Если оставить пустым, к заголовку статьи добавится название сайта."
       - name: slug
         label: URL slug
         type: string

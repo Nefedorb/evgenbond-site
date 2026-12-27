@@ -474,6 +474,14 @@
     padding: 18px;
     overflow-x: auto;
 }
+.article-prompt pre,
+.article-prompt code {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+.article-text-block p code {
+    overflow-wrap: anywhere;
+}
 .article-code-block code {
     font-family: 'JetBrains Mono', monospace;
     font-size: 0.92rem;
@@ -623,6 +631,12 @@
     .article-text-block table { font-size: 0.92rem; }
     .article-text-block th,
     .article-text-block td { padding: 9px 8px; }
+    .article-content:has(.article-prompt) .article-text-block :is(th, td) {
+        padding-inline: 5px;
+    }
+    .article-content:has(.article-prompt) .article-text-block th[align="right"] {
+        white-space: normal;
+    }
     .blog-shell .footer-cta {
         padding: 36px 22px;
     }

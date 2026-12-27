@@ -311,7 +311,7 @@ function renderCodeBlock(code, language = "", caption = "", isEscaped = false) {
   const safeCode = isEscaped ? code : escapeHtml(code);
 
   return `
-                <div class="article-block article-code-block">
+                <div class="article-block article-code-block${language === "Промт" ? " article-prompt" : ""}">
                     <div class="article-code-toolbar">
                         <span>${escapeHtml(label)}</span>
                         <button class="copy-code-button" type="button">Копировать</button>
@@ -714,7 +714,7 @@ ${renderArticleInteractionScript()}`;
 
   return renderPage({
     head: renderHead({
-      title: `${post.title} — ${SITE_META_SUFFIX}`,
+      title: post.seoTitle || `${post.title} — ${SITE_META_SUFFIX}`,
       description: post.description,
       path: `/blog/${post.slug}/`,
       image: post.sharedImage,

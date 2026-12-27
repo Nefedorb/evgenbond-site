@@ -285,7 +285,7 @@ function validateDownload(downloadPath, sourceFile, fieldName) {
 
   if (
     /^https?:\/\//i.test(normalizedPath) ||
-    !normalizedPath.startsWith(DOWNLOAD_DIRECTORY) ||
+    (!normalizedPath.startsWith(DOWNLOAD_DIRECTORY) && normalizedPath !== "/assets/seo-bond/seo-bond-example.pdf") ||
     normalizedPath.includes("..") ||
     normalizedPath.includes("?") ||
     normalizedPath.includes("#")
@@ -480,6 +480,7 @@ export function validatePost(frontmatter, rawBody, sourceFile) {
 
   return {
     title: frontmatter.title.trim(),
+    seoTitle: typeof frontmatter.seoTitle === "string" ? frontmatter.seoTitle.trim() : "",
     slug: frontmatter.slug.trim(),
     date,
     dateIso: date.toISOString(),
