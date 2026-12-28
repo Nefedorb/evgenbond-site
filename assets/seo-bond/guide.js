@@ -55,7 +55,7 @@ function website(){
   if(!url.hostname.includes('.')||url.username||url.password||url.port||url.search||url.hash||/\s/.test(value))throw Error();
   return url.href;
  }catch{
-  field.setCustomValidity('Укажи публичный адрес без логина, параметров и фрагмента.');
+  field.setCustomValidity('Впиши адрес в виде example.com или example.com/blog/. Убери метки после вопросительного знака и часть после решётки.');
   return '[адрес сайта]';
  }
 }
@@ -79,7 +79,7 @@ function compose(){
  requireBox.replaceChildren();
  if(!valid)requireBox.textContent=$('#domain').validationMessage;
  else if(missing.length){
-  requireBox.append('Для полного ответа подготовь ');
+  requireBox.append('Для полного ответа понадобятся ');
   missing.forEach((g,i)=>{
    if(i) requireBox.append(' и ');
    g.forEach((key,j)=>{
@@ -90,18 +90,18 @@ function compose(){
     requireBox.append(a);
    });
   });
-  requireBox.append('. Открой инструкцию по ссылке.');
- }else if(fileNeeded) requireBox.textContent='Подготовь материалы. '+block.querySelectorAll('dd')[1].textContent.split(' · ')[0]+'.';
- else requireBox.textContent=page.startsWith('[')?'Впиши адрес выше или замени его в промте.':'Скопируй запрос в агента с установленным навыком.';
+  requireBox.append('. Перейди по ссылке, чтобы узнать, как подготовить данные. Можно скопировать промт сейчас и попросить агента проверить то, что доступно.');
+ }else if(fileNeeded) requireBox.textContent='Передай агенту промт и эти файлы. '+block.querySelectorAll('dd')[1].textContent.split(' · ')[0]+'.';
+ else requireBox.textContent=page.startsWith('[')?'Введи адрес сайта здесь или замени «[адрес сайта]» после копирования промта.':'Скопируй запрос в агента с установленным навыком.';
  const title=block.querySelector('summary').textContent;
  const job=chosenFeature?block.querySelector('.payload').textContent.replace('[адрес сайта]',page):
   `Используй SEO-BOND для ${page}. Мой вопрос — «${title}» ${block.querySelector('.request').textContent}`;
- const data=`Регион — ${region}. Если нужна статистика, возьми последние ${days} полных дней с доступными данными и столько же до них. Укажи реальные даты и охват. Доступно по моим сведениям — ${ready}.`;
+ const data=`Регион — ${region}. Если нужна статистика за один период, возьми последние ${days} дней, за которые есть полные данные. Если задача требует сравнения, возьми последние ${days} дней, за которые есть полные данные, и предыдущие ${days} дней. Укажи даты обоих периодов и перечисли, какие страницы, регионы и устройства вошли в сравнение, если источник даёт эту детализацию. Доступно по моим сведениям — ${ready}.`;
  const guard=missing.length?`Сначала сообщи, как подготовить недостающие данные (${unavailable}). Выполни только доступную часть. Не подменяй отсутствующие данные оценками.`:'Проверь подключение или формат файлов до расчётов. Запроси недостающие материалы.';
  const result=chosenFeature?'':block.querySelector('.result').textContent;
  $('#answer').textContent=[job,data,guard+(result?' Ожидаю такой результат — '+result[0].toLowerCase()+result.slice(1)+'.':''),'Укажи источники, ограничения и следующий шаг. Не меняй сайт и настройки, не расходуй платные квоты.'].join('\n\n');
  $('.terminal .copy').disabled=!valid;
- $('#after').textContent=chosenFeature?'После ответа сверь источник и дату наблюдения. При нехватке данных оставь проверку открытой.':'Следующий шаг — '+block.querySelector('.next').textContent.replace(/^./,s=>s.toLowerCase());
+ $('#after').textContent=chosenFeature?'Когда агент ответит, посмотри, откуда взялся результат и за какую дату. Если данных не хватило, попроси назвать конкретный файл или проверку, которые помогут сделать вывод.':'Следующий шаг — '+block.querySelector('.next').textContent.replace(/^./,s=>s.toLowerCase());
  all('.quick button').forEach(b=>b.setAttribute('aria-pressed',String(!chosenFeature && b.dataset.task===task.value)));
 }
 function selectTask(value){

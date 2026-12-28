@@ -88,13 +88,13 @@ export function html(){
 <main><div class="hero"><div class="lead">
 <div class="tag"><b></b> SEO-BOND / Skill для AI-агента <em>v${version}</em></div>
 <h1>Скилл для <br>SEO-аудита <br>сайта<span>.</span></h1>
-<p>Проверь сайт с помощью искусственного интеллекта. Найди технические ошибки, выясни, куда исчезает поисковый трафик и какие страницы приводят клиентов из Яндекса и Google.</p>
+<p>Поручи Codex аудит сайта. Он найдёт технические проблемы, а с поисковой статистикой разберёт, где стало меньше кликов. Ниже можно выбрать задачу и получить готовый промт.</p>
 <div class="buttons"><a class="btn red" href="#assistant">Подобрать анализ ${arrow()}</a><a class="btn" href="#install">Установить ${arrow("se")}</a><a href="${repo}" class="git">GitHub ${arrow("ne")}</a></div>
 </div><div class="art">${globe()}<div class="legend"><a href="#catalog">${features.length} функций</a><a href="#prompts">${tasks.length} промта</a></div></div></div>
 <nav class="rail" aria-label="Разделы руководства"><label class="compact" for="jump">Разделы <select id="jump"><option value="">Выбери раздел</option>${sections.map(([id,text],i)=>`<option value="${id}">${num(i+1)} / ${text}</option>`).join('')}</select></label>${sections.map(([id,text],i)=>`<a href="#${id}"><small>${num(i+1)}</small>${text}</a>`).join('')}</nav>
 <noscript><p>Для сборки и копирования промтов включи JavaScript. Каталог, библиотека и инструкции доступны и без него.</p></noscript>
 ${start(0)}
-<p class="intro">SEO-BOND — мой SEO Skill для Codex. Я собрал его, чтобы поручать агенту проверки сайта и получать список конкретных правок. Выбери задачу и отметь, что уже подключено. Помощник соберёт запрос и покажет, каких данных не хватает.</p>
+<p class="intro">Выбери, что хочешь узнать о сайте. Впиши адрес и отметь данные, которые можешь дать агенту. Помощник соберёт промт и подскажет, чего не хватает для выбранной проверки.</p>
 <div class="desk">
 <div class="controls">
 <label>Задача<select id="task">${roles.map((r,i)=>`<optgroup label="${r}">${tasks.slice(i*7,i*7+7).map(([t],j)=>`<option value="${i*7+j}">${t}</option>`).join('')}</optgroup>`).join('')}</select></label>
@@ -102,13 +102,13 @@ ${start(0)}
 <div class="inputs"><label>Сайт<input id="domain" placeholder="example.com" inputmode="url" autocomplete="off" maxlength="180"></label>
 <label>Регион<input id="region" placeholder="Россия" maxlength="60" autocomplete="off"></label>
 <label>Период<select id="days">${[7,14,28,30].map(n=>`<option ${n===28?'selected':''} value="${n}">${n} дн.</option>`).join('')}</select></label></div>
-<fieldset><legend>Что у тебя есть?</legend><div class="checks">${Object.entries(sources).map(([key,[name]])=>`<div class="choice"><label><input type="checkbox" value="${key}" aria-describedby="hint-${key}">${name}</label><button type="button" class="help" aria-controls="hint-${key}" aria-expanded="false" aria-label="Подробнее. ${name}">?</button><div class="tip" id="hint-${key}" hidden>${hints[key]}</div></div>`).join('')}<label><input type="checkbox" value="none" checked>Пока ничего</label></div></fieldset>
-<p class="muted">Выбери доступные аккаунты и файлы. Здесь не нужны пароли или токены. Поля обрабатываются в браузере.</p><a class="to-prompt" href="#prompt">К готовому промту ${arrow("down")}</a>
+<fieldset><legend>Какие данные можешь дать агенту?</legend><div class="checks">${Object.entries(sources).map(([key,[name]])=>`<div class="choice"><label><input type="checkbox" value="${key}" aria-describedby="hint-${key}">${name}</label><button type="button" class="help" aria-controls="hint-${key}" aria-expanded="false" aria-label="Подробнее. ${name}">?</button><div class="tip" id="hint-${key}" hidden>${hints[key]}</div></div>`).join('')}<label><input type="checkbox" value="none" checked>Только адрес сайта</label></div></fieldset>
+<p class="muted">Отметь доступы и файлы, которые уже есть. Галочки добавят их в промт. Отчёты, пароли и токены сюда вводить не нужно.</p><a class="to-prompt" href="#prompt">К готовому промту ${arrow("down")}</a>
 </div>
 <div class="terminal" id="prompt"><div class="bar"><span class="tag">Готовый промт</span><span id="state" role="status"></span></div>
 <div id="required"></div><p class="payload" id="answer"></p>${copy()}
 <div id="after"></div></div></div>
-<p class="note">Скопируй промт в Codex или другого агента, который умеет работать с файлами и запускать Python. Сама страница не сканирует сайт. Если запускаешь впервые, начни с <a href="#install">установки</a>.</p></section>
+<p class="note">Здесь ты готовишь запрос. Саму проверку проведёт Codex или другой агент, который умеет открывать файлы и запускать Python. Сначала <a href="#install">установи SEO-BOND</a>, затем отправь агенту готовый промт.</p></section>
 ${start(1)}
 <div class="columns"><div><h3>01. Установи навык</h3><p>Открой в Codex папку своего проекта. В списке навыков SEO-BOND называется <code>seo-yandex</code>.</p>
 <div class="tabs"><button data-mode="agent" aria-pressed="true">Через агента</button><button data-mode="manual" aria-pressed="false">Вручную</button></div>
@@ -122,41 +122,41 @@ python scripts/verify_package.py
 python scripts/seo.py doctor`,'Скопировать команды')}
 <p class="note">После <code>verify_package.py</code> ищи <code>"valid": true</code>. Это значит, что файлы навыка прошли проверку целостности. Команда <code>doctor</code> покажет установленную версию и доступные команды.</p>
 <p>Если SEO-BOND уже установлен, открой <a href="#faq">«Как обновиться?» в справке</a>.</p></div></div>
-<div><h3>02. Получи первый отчёт</h3><p>Перезапусти сессию агента после установки. Замени адрес в квадратных скобках. Начни с одного сайта без подключения аналитики.</p>
+<div><h3>02. Получи первый отчёт</h3><p>После установки открой новый чат Codex в той же папке. Скопируй промт, подставь адрес сайта и отправь. Для первого прогона достаточно публичного адреса.</p>
 ${code(first,'Скопировать промт')}
-<details><summary>Как запустить аудит вручную</summary><div class="detail"><p>Сохрани в корне проекта файл project.json с данными своего сайта. Замени пример домена, региона и часового пояса.</p>
+<details><summary>Как запустить аудит вручную</summary><div class="detail"><p>Создай <code>project.json</code> в папке проекта по примеру ниже. Укажи свой сайт, регион и часовой пояс. Команда аудита прочитает эти настройки из файла.</p>
 ${code(JSON.stringify({project:'demo',website:'https://example.com/',region:'Россия',timezone:'Europe/Moscow'},null,2))}
-<p>Из каталога навыка выполни</p>${code('python scripts/seo.py audit --project ../../../project.json --output ../../../out/first --max-pages 25')}<p>Для следующего замера выбери новую папку.</p></div></details>
-<p class="note"><strong>03. Открой REPORT.md.</strong> Сверь охват, посмотри первую задачу в actions.csv и сохрани snapshot.json для сравнения после правки.</p></div></div></section>
-${start(2)}<p class="intro">${features.length} пунктов из README. Найди задачу, посмотри, что понадобится, и скопируй запрос. Ссылку на любой пункт можно передать коллеге.</p>${catalog()}</section>
-${start(3)}<p class="intro">Подключай источник под задачу. Для битой ссылки достаточно ответа сервера. Для потерянной заявки придётся заглянуть и в аналитику, и в журнал менеджера.</p>
-${connections()}<p class="note">Локальная обработка сохранённых файлов не расходует квоты API. Доступность и стоимость внешнего сервиса зависят от твоего аккаунта. Инструкции открываются на GitHub и сайтах соответствующих сервисов.</p></section>
-${start(4)}<p class="intro">42 готовых запроса. Выбери свою роль, скопируй текст или передай задачу в помощник, чтобы добавить адрес сайта и источники.</p>
+<p>Из каталога навыка выполни</p>${code('python scripts/seo.py audit --project ../../../project.json --output ../../../out/first --max-pages 25')}<p>При повторной проверке укажи новый путь после <code>--output</code>. Так у тебя останутся оба отчёта, и их можно будет сравнить.</p></div></details>
+<p class="note"><strong>03. Открой REPORT.md.</strong> В папке результата открой <code>REPORT.md</code> и посмотри, какие страницы проверили. В <code>actions.csv</code> найди первую задачу для разработчика. Сохрани <code>snapshot.json</code>, чтобы после исправления сравнить ответы тех же страниц.</p></div></div></section>
+${start(2)}<p class="intro">Найди нужную проверку по названию или номеру. В карточке видно, какие данные дать агенту и что он вернёт. Скопируй готовый промт или передай коллеге ссылку на карточку.</p>${catalog()}</section>
+${start(3)}<p class="intro">Для поиска битых ссылок хватит адреса сайта. Чтобы понять, какие страницы приводят заявки, понадобятся данные о визитах и журнал подтверждённых обращений. Открой карточку нужного источника и посмотри, что подготовить.</p>
+${connections()}<p class="note">Если выгрузка уже есть, агент может прочитать файл без нового запроса к сервису. Перед прямым подключением проверь тариф и лимиты своего аккаунта. Ссылки в карточках ведут на инструкции по настройке.</p></section>
+${start(4)}<p class="intro">Открой свою роль и выбери задачу. Можно сразу скопировать промт и заменить адрес вручную. Кнопка «Настроить под свой сайт» откроет помощник, где можно указать сайт и отметить доступные данные.</p>
 ${library()}</section>
 ${start(5)}<p class="intro">В начале полного аудита видно, что проверено, где лежат доказательства и за какую задачу взяться первой.</p>
 <details id="full-report" open><summary>Что входит в полный аудит</summary><div class="detail">
 <ol>
-<li><a href="#f-141">Охват и подключения</a>. По каждому источнику указаны статус и результат. Если доступ нужен, проверка частичная или произошла ошибка, в отчёте будет причина. Это касается и Яндекс Метрики, и Search Console, даже если ты начал с одной ссылки на сайт.</li>
-<li><a href="#f-142">Поисковые входы и обращения</a>. Если есть данные, отчёт показывает отдельно для Яндекса и Google клики, известные страницы входа, цели и подтверждённые заявки. Пропуск виден рядом с цифрами.</li>
-<li><a href="#f-143">Карта целевых страниц</a>. Видно, зачем нужен URL, какой ответ он отдаёт, что известно об индексации и какие данные поиска есть.</li>
-<li><a href="#f-91">ЭПОС и E-E-A-T</a>. Отдельная глава с примерами на страницах, выводами и задачами по доверию.</li>
-<li><a href="#f-144">Ближайшие действия</a>. До трёх задач с адресом, основанием и условием приёмки.</li>
+<li><a href="#f-141">Охват и подключения</a>. Начни с таблицы охвата. Она покажет, что удалось проверить по каждому источнику. Если данных нет, рядом указано почему. По этой таблице понятно, какие файлы или доступы стоит добавить.</li>
+<li><a href="#f-142">Поисковые входы и обращения</a>. Посмотри отдельно Яндекс и Google. В отчёте видны клики из поиска, первые страницы визитов, действия вроде нажатия кнопки и подтверждённые заявки. Если выгрузки или журнала нет, отчёт отметит, какая цифра неизвестна.</li>
+<li><a href="#f-143">Карта целевых страниц</a>. Открой список важных страниц. Для каждой указано, зачем она нужна, открывается ли она и есть ли сведения о её появлении в поиске. По карте видно, какие адреса стоит проверить отдельно.</li>
+<li><a href="#f-91">ЭПОС и E-E-A-T</a>. Здесь проверяют, чем сайт подкрепляет свои обещания. Например, можно ли подтвердить цифры в кейсе, понятно ли, кто написал статью, и видны ли условия заказа. По каждому замечанию есть пример и понятная правка.</li>
+<li><a href="#f-144">Ближайшие действия</a>. До трёх задач, с которых можно начать. У каждой есть адрес страницы, причина и способ проверить, что исправление сработало.</li>
 </ol>
-<p>Агент собирает исходники, готовит Markdown и проверяет его до PDF. Если в отчёте пропал раздел или остался неучтённый результат проверки, сборка сообщает об этом.</p>
+<p>Перед созданием PDF агент сверяет текст отчёта со списком проверок. Если глава или сохранённый результат выпали, проверка укажет на пропуск. Агент поправит отчёт и проверит его снова.</p>
 <div class="actions"><button type="button" class="sub" data-task="6">Составить промт для полного аудита ${arrow('up')}</button><a href="${repo}/blob/main/references/full-report.md">Формат манифеста на GitHub ${arrow('ne')}</a></div>
 </div></details>
 <details><summary>Команды сборки и проверки</summary><div class="detail">
-<p>Когда агент подготовит черновик, файлы проверок и <code>coverage.json</code>, запусти из папки навыка. Если манифест лежит в папке проекта, подставь его путь.</p>
+<p>Первая команда соберёт отчёт. Запусти её из папки SEO-BOND, когда у тебя есть черновик, результаты и <code>coverage.json</code> со списком проверок. После <code>--input</code> укажи путь к этому файлу.</p>
 ${code(assembleReport)}
-<p>После редактирования проверь именно тот Markdown, который пойдёт в PDF.</p>
+<p>Вторая команда проверяет готовый текст. Если внёс правки, укажи после <code>--report</code> путь к исправленному <code>REPORT.md</code> и проверь его перед созданием PDF.</p>
 ${code(verifyReport)}
-<p>Для PDF понадобится доступный рендерер. Если его нет, агент сможет передать проверенный <code>REPORT.md</code> и <code>coverage-check.json</code>.</p>
+<p>Для создания PDF нужна программа, которая умеет печатать отчёт. Если её нет, попроси агента отдать готовый текст в <code>REPORT.md</code> и файл с результатом проверки <code>coverage-check.json</code>.</p>
 </div></details>
 <div class="columns report"><div>
 <h3>Полный аудит мебельной мастерской</h3>
 <p>У вымышленной мастерской стало на 100 кликов из Google меньше. В журнале осталось пять подтверждённых заявок. Отчёт показывает, где просел поиск, что мешает заказу и как принять первые правки.</p>
 <div class="bars"><span>До <strong>400</strong></span><i></i><span>После <strong>300</strong></span><i></i></div>
-<p>На второй странице цветные статусы помогают увидеть частичные проверки, недостающие права и ошибки выгрузки. Причина и доступные данные указаны рядом.</p>
+<p>Открой страницу 2. Зелёный означает, что проверка выполнена. Жёлтый показывает, что данных хватило только на часть. Красный отмечает ошибку или нужный доступ. В соседней колонке указана причина.</p>
 <div class="jumps">${demoJumps.map(i=>`<button data-page="${i}">${num(i+1)} / ${pageNames[i]} ${arrow("ne")}</button>`).join('')}</div>
 <a class="btn red" href="${demoPdf}" download>Скачать PDF · ${pageNames.length} страниц ${arrow("down")}</a>
 <p class="muted">Учебные данные. Отчёт собран и проверен в SEO-BOND 0.12.0, PDF оформлен в шаблоне лаборатории.</p>
@@ -166,7 +166,7 @@ ${code(verifyReport)}
 <figcaption><label>Открыть страницу<select id="page">${options(pageNames)}</select></label><a id="openPdf" href="${demoPdf}#page=1" target="_blank" rel="noopener">Открыть PDF ${arrow("ne")}</a></figcaption></figure></div></section>
 ${start(6)}<div class="progress"><p id="done" role="status">0 из 12</p><progress value="0" max="12"></progress><button id="reset">Начать заново</button></div>
 <div class="steps">${steps.map(([t,h,link],i)=>`<div><label><input type="checkbox" value="${i}"><strong>${num(i+1)}. ${t}</strong></label><p>${h}</p><a href="#${link}">К инструкции ${arrow("ne")}</a></div>`).join('')}</div>
-<p class="note" id="saved">Отметки сохраняются только в этом браузере для одного текущего аудита. Домен и доступы не запоминаются.</p></section>
+<p class="note" id="saved">Этот браузер запомнит один набор галочек. Для другого сайта нажми «Начать заново».</p></section>
 ${start(7)}<div class="columns"><div><h3>Вопросы и ошибки</h3>${list(faq)}</div><div><h3>Короткий словарь</h3>${list(glossary)}</div></div>
 <details class="history"><summary>История версий</summary><div class="detail">${[
  '0.12.0 · Проверка охвата перед PDF, входы и обращения, карта URL и ближайшие действия',
