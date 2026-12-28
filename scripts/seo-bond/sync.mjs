@@ -25,7 +25,7 @@ for (const line of readme.split('\n')) {
   }
 }
 if(!features.length) throw Error('Пустой каталог');
-const docs=['README.md','SKILL.md','references/google.md','references/metrica.md','references/growth.md','references/catalog.md','references/conversions.md','references/performance.md','references/yandex.md','references/technical.md','references/recheck.md','references/trust.md','references/full-report.md'];
+const docs=['README.md','SKILL.md','references/google.md','references/metrica.md','references/growth.md','references/catalog.md','references/conversions.md','references/performance.md','references/yandex.md','references/technical.md','references/recheck.md','references/trust.md','references/full-report.md','references/report-editing.md'];
 const hash=createHash('sha256');
 for(const text of await Promise.all(docs.map(file=>file==='README.md'?readme:load(file)))) hash.update(text);
 const next={version,rev,review:hash.digest('hex'),features};

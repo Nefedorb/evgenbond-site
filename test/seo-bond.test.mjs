@@ -22,15 +22,17 @@ test('SEO-BOND publishes every feature in HTML without offering private BB comma
 test('Full audits can start with a URL and describe missing inputs in the finished report',()=>{
  const [,required,request,,follow]=tasks[6];
  assert.equal(required,'');
- for(const phrase of ['Метрики','Search Console','ЭПОС','E-E-A-T','coverage.json','full-report','карту целевых страниц','подтверждённые обращения','каждую строку','нужное доказательство','причину неприменимости','trust-review.json','seo-bond/full-report/2']){
+ for(const phrase of ['Метрики','Search Console','ЭПОС','E-E-A-T','coverage.json','full-report','карту целевых страниц','подтверждённые обращения','каждую строку','нужное доказательство','причину неприменимости','trust-review.json','seo-bond/full-report/2','вычитай обложку','статусы и ссылки с доказательствами']){
   assert.ok(request.toLowerCase().includes(phrase.toLowerCase()),phrase);
  }
  assert.match(follow,/PDF.*Markdown/);
+ assert.match(follow,/переносы чисел/);
  const report=page.split('id="report"')[1].split('</section>')[0];
  assert.match(report,/id="full-report"/);
- for(const id of [141,142,143,144,145]) assert.ok(report.includes(`href="#f-${id}"`));
+ for(const id of [141,142,143,144,145,146]) assert.ok(report.includes(`href="#f-${id}"`));
  assert.match(report,/checks\.trust\.review/);
  assert.match(report,/В PDF видна сводка доверия/);
+ assert.match(report,/references\/report-editing\.md/);
  for(const option of ['--output checked','--report checked/REPORT.md']){
   assert.ok(report.includes('full-report --input coverage.json '+option));
  }
