@@ -16,10 +16,10 @@ const sections=[
  ['route','Чек-лист','Аудит за 12 шагов'],
  ['faq','Справка','Если что-то пошло не так']
 ];
-const demoDir='/assets/seo-bond/full-audit-0120';
-const demoPdf=demoDir+'/seo-bond-full-audit-v0.12.0.pdf';
-const pageNames=['Главное для владельца','Охват и подключения','Три действия и техника','Клики, ЭПОС и E-E-A-T','Скорость и повторный замер','Входы и заявки','Карта целевых URL'];
-const demoJumps=[1,2,3,5,6];
+const demoDir='/assets/seo-bond/full-audit-0131';
+const demoPdf=demoDir+'/seo-bond-full-audit-v0.13.1.pdf';
+const pageNames=['Главное для владельца','Охват и подключения','Охват и три действия','Техника и клики Google','ЭПОС и E-E-A-T','Скорость и повторный замер','Входы и заявки','Карта целевых URL'];
+const demoJumps=[1,2,4,6,7];
 const title=`SEO-аудит сайта с ИИ — скилл для Codex и ${tasks.length} промта | SEO-BOND`;
 const intro=`Скачай SEO-скилл для анализа сайта с помощью ИИ. Технический аудит, проверка индексации, Яндекс Метрика и Google Search Console. Инструкция и ${tasks.length} готовых промта.`;
 const url=SITE_URL+'/seo-bond/';
@@ -158,10 +158,10 @@ ${code(verifyReport)}
 <h3>Полный аудит мебельной мастерской</h3>
 <p>У вымышленной мастерской стало на 100 кликов из Google меньше. В журнале осталось пять подтверждённых заявок. Отчёт показывает, где просел поиск, что мешает заказу и как принять первые правки.</p>
 <div class="bars"><span>До <strong>400</strong></span><i></i><span>После <strong>300</strong></span><i></i></div>
-<p>Открой страницу 2. Зелёный означает, что проверка выполнена. Жёлтый показывает, что данных хватило только на часть. Красный отмечает ошибку или нужный доступ. В соседней колонке указана причина.</p>
+<p>На страницах 2–3 видно, что проверили и где не хватило данных. Зелёный означает, что проверку завершили, жёлтый — что удалось проверить только часть, красный — что нужна авторизация или источник вернул ошибку. Рядом со статусом есть пояснение.</p>
 <div class="jumps">${demoJumps.map(i=>`<button data-page="${i}">${num(i+1)} / ${pageNames[i]} ${arrow("ne")}</button>`).join('')}</div>
 <a class="btn red" href="${demoPdf}" download>Скачать PDF · ${pageNames.length} страниц ${arrow("down")}</a>
-<p class="muted">Учебный PDF собран в SEO-BOND 0.12.0. Как выглядит сводка ведомости доверия в 0.13.0, описано выше.</p>
+<p class="muted">Учебный PDF собран в SEO-BOND 0.13.1. На странице 5 — сводка доверия, на странице 7 — разница между нажатиями и подтверждёнными заявками.</p>
 </div>
 <figure><div class="flip"><button id="prev" aria-label="Предыдущая страница">${arrow("left")}</button><span id="caption" aria-live="polite">01 / Главное для владельца</span><button id="next" aria-label="Следующая страница">${arrow("right")}</button></div>
 <a id="sheet" href="${demoPdf}#page=1" data-preview-dir="${demoDir}" target="_blank" rel="noopener"><img src="${demoDir}/page-1.webp" width="827" height="1170" loading="lazy" alt="Учебный отчёт, страница 1. Главное для владельца"></a>

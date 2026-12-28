@@ -234,6 +234,7 @@ test("download validation rejects unsafe, missing, and unsupported files", () =>
 
   assert.doesNotThrow(() => validateDownload("/assets/seo-bond/seo-bond-example.pdf"));
   assert.doesNotThrow(() => validateDownload("/assets/seo-bond/full-audit-0120/seo-bond-full-audit-v0.12.0.pdf"));
+  assert.doesNotThrow(() => validateDownload("/assets/seo-bond/full-audit-0131/seo-bond-full-audit-v0.13.1.pdf"));
   assert.throws(() => validateDownload("/assets/seo-bond/other.pdf"), /локальным путём/);
   assert.throws(() => validateDownload("https://example.com/file.pdf"), /локальным путём/);
   assert.throws(() => validateDownload("/assets/downloads/../secret.pdf"), /локальным путём/);

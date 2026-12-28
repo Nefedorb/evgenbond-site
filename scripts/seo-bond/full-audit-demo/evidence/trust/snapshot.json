@@ -1,0 +1,39 @@
+{
+  "schema_version": "seo-yandex/1",
+  "kind": "technical_snapshot",
+  "project": {
+    "website": "https://example.com/"
+  },
+  "mode": "educational_fixture",
+  "source": {
+    "collected_at": "2026-10-27",
+    "observation_record": "../observations.md",
+    "note": "Учебный список URL из карты. Исходные ответы HTML в материалах примера отсутствуют."
+  },
+  "pages": [
+    {
+      "requested_url": "https://example.com/",
+      "url": "https://example.com/",
+      "status": 200,
+      "html_available": false
+    },
+    {
+      "requested_url": "https://example.com/kitchens/",
+      "url": "https://example.com/kitchens/",
+      "status": 200,
+      "html_available": false
+    },
+    {
+      "requested_url": "https://example.com/blog/materials/",
+      "url": "https://example.com/blog/materials/",
+      "status": 200,
+      "html_available": false
+    },
+    {
+      "requested_url": "https://example.com/contacts/",
+      "url": "https://example.com/contacts/",
+      "status": 200,
+      "html_available": false
+    }
+  ]
+}
